@@ -1,6 +1,6 @@
 # Benchmarks: full tables
 
-Release names follow [VERSIONS.md](../VERSIONS.md). Section headings keep the old build names so existing links keep working; each build section opens with its release name. The current default is 1× v2.4.0; every other section is history, kept for comparison. The README's capability table and charts read [`docs/data/capability.csv`](data/capability.csv).
+Release names follow [VERSIONS.md](../VERSIONS.md). Section headings keep the old build names so existing links keep working; each build section opens with its release name. The current default is 1× v2.5.0; every other section is history, kept for comparison. The README's capability table and charts read [`docs/data/capability.csv`](data/capability.csv).
 
 
 Every single-Spark (TP=1) build, newest first, then the runs that compared the 1× and 2× setups side by side. The 2×
@@ -61,9 +61,55 @@ What it shows: the coding probe at T=0 repeats within 0.5% between boots; llama-
 2× build, TG defaults c8 differs most (k76 172.2, k86 195.3 ± 5.1); the README now quotes the multi-boot means. Per-Spark rows, per-boot values and the 1 Hz power traces:
 [k86 results folder in the tp-2 repo](https://github.com/ursuciprian/qwen3.8-flash-next-dgx-spark-tp-2/tree/main/results/k86-boot-noise-power-20261010-1704/).
 
+## Single Spark v2.5.0: prefill/decode kernel and host-path optimizations (2026-12-02)
+
+Release 1× v2.5.0, the current default.
+
+v2.5.0 = v2.4.0 with four b12x kernel changes (`faacf4bd`, `perf/tp1-v250-kernels` over `a1ad1b69`) and two opt-in vLLM fusion paths (`2c447f57`, `perf/tp1-v250-runtime` over `10d0acc8`):
+
+- `b12x` (`faacf4bd`):
+  - Specialized `MTPPrefillBf16GemmKernel` (`tile_n=128`, `stages=3`, `swizzle_group_m=8`, `atom_layout=(4,2,1)`) for prefill (`live_rows > 64`) plus a small-M decode kernel (`tile_m=16`, `tile_n=64`), `fence_view_async_shared()`, and guarded `token_path` read (`13.4×` faster at M=6048, `273.6 → 17.8 ms` in the 16K prefill profile).
+  - `_PackedCombineNorm` launch grid swapped to `(streams, tokens, 1)` for L2 `block_output` reuse (`577.1 → 447.4 ms` in the 16K prefill profile).
+  - Single-launch Triton `_dequant_mxfp8_kernel` on CUDA (`4.21×` faster, `max_diff=0.0`).
+  - `_DYNAMIC_EXTERNAL_ROUTE_PLAN_MAX_ROWS` raised from `256` to `512` so M=40 (`routed_rows=400` at c8) uses the Triton route planner and `max_active_clusters` (4 M=40 dynamic MoE records in plan seed `33d9b32e` upgraded to `triton`, bringing total `triton` dynamic MoE records to 13).
+- `vLLM` (`2c447f57`):
+  - `VLLM_QWEN38_FUSED_HC_UP=1`: fused Triton Tensor Core `_hc_up_gate_mean_prefill_kernel` + custom op for `M >= 128` outside graph capture (`HC up + gate_mean` `660.2 → 354.3 ms` in the 16K prefill profile).
+  - `VLLM_FUSED_SHARED_EXPERT_GATE=1`: fused shared-expert gate sigmoid-multiply kernel (`max_diff=0.0`).
+  - `VLLM_PLE_MMAP_STREAM_GATHER` stays off (`0`): an initial pass with it enabled (`1`) showed `+0.8..+2.0 ms` decode step regression at c4 (`M=20`) from `cuLaunchHostFunc` callback wakeup latency; disabling it recovered c4 (`−2.43 ms`) and c8 (`−2.24 ms`) with zero image changes.
+
+Same checkpoint (`03f4a057`, drafter D3), prefix views, and NVFP4/MXFP8 GDN dispatch, with isolated compile cache roots (`VLLM_CACHE_ROOT=/cache/runtime/vllm-b12x-faacf4bd-2c447f57`, `B12X_COMPILE_CACHE_DIR=/cache/runtime/b12x-faacf4bd`) for clean upgrade and rollback.
+
+16K cold prefill profile vs v2.4.0 (`k125p`, Spark 1, 4 chunks): GPU step span `7,316.8 → 6,655.4 ms` (`−661.4 ms`); unprofiled 3-rep TTFT `7.28 → 6.66 s` (`2,251 → 2,461 tok/s`, `+9.3%`).
+
+Release A/B vs v2.4.0 (`k125`, `ctl:1 arm:1 arm:2 ctl:2 ctl:3 arm:3 [arm:4 ctl:4]`, 4v4 = 8 boots on Spark 1, 3v3 = 6 boots on Spark 2, 3 cold prompts per depth and boot):
+
+| Spark | 16K | 64K | 128K |
+|---|:---:|:---:|:---:|
+| Spark 1 | 2303 → 2538 tok/s (+10.1%, noise 1.0%) | 2139 → 2368 (+10.7%, noise 2.0%) | 1853 → 1992 (+7.5%, noise 1.7%) |
+| Spark 2 | 2285 → 2518 (+10.2%, noise 1.6%) | 2151 → 2401 (+11.6%, noise 2.1%) | 1868 → 2024 (+8.4%, noise 1.0%) |
+
+TTFT means across boots: Spark 1 `16K` `7.12 → 6.46 s`, `64K` `30.64 → 27.68 s`, `128K` `70.74 → 65.81 s`; Spark 2 `16K` `7.17 → 6.51 s`, `64K` `30.48 → 27.30 s`, `128K` `70.18 → 64.75 s`.
+
+llama-benchy (T=1, 3 runs per boot), v2.4.0 → v2.5.0 with the boot-level Welch 95% CI:
+
+| Cell | Spark 1 (4v4 boots) | Spark 2 (3v3 boots) |
+|---|---|---|
+| pp2048 c1 | 1904.5 → 2046.4 t/s (+7.45%, CI [+6.15, +8.75]) | 1901.3 → 2046.3 (+7.62%, CI [+5.02, +10.23]) |
+| tg512 c1 | 58.0 → 59.7 (+2.96%, CI [−8.17, +14.08]) | 59.3 → 57.5 (−2.99%, CI [−19.41, +13.44]) |
+| tg512 c4 | 114.5 → 113.7 (−0.62%, CI [−5.55, +4.32]) | 118.5 → 113.4 (−4.30%, CI [−15.25, +6.65]) |
+| tg512 c8 | 137.5 → 144.1 (+4.79%, CI [−2.90, +12.48]) | 138.9 → 147.0 (+5.88%, CI [−5.26, +17.02]) |
+
+`depth_decode_probe` (`T=0`): Spark 1 `fresh-c1` `+2.83%`, `fresh-c4` `+0.90%` (step `−1.09%`), `fresh-c8` `+2.45%` (step `−1.77%`); Spark 2 `fresh-c1` `+2.68%`, `fresh-c4` `+0.02%` (step `−1.20%`), `fresh-c8` `+1.95%` (step `−3.24%`, better beyond `1.79%` noise). MTP acceptance shift `−0.002..−0.000` (Spark 1) and `−0.020..−0.010` (Spark 2); KV pool `993,754` tokens on all 14 boots; `0` measured plans; `min MemAvailable >= 14.02 GiB`. `RULE=PASS` and `COLD_ALL=PASS` on both Sparks.
+
+Gate (`k125g-1x-v250-gate-20261201`, Spark 2): Hardmode `93/100`, TC-45 `100.0 ± 0.0 / 100` (5/5), stragglers `c5/c6/c7/c8/c12/c16` `0` preemptions, fidelity `20/20` at `8K/32K/64K/128K` plus `128K` seeds `11` & `13`. Booted in `110 s`, loaded AOT, `0` measured plans, `0` tracebacks.
+
+Ship checks (`k125s-1x-v250-ship-check-20261201`, fresh-user cache boots on both Sparks plus `v2.4.0` rollback check): Spark 1 up in `216 s`, Spark 2 up in `236 s` (`110–141 s` subsequent warm boots), `Directly load AOT compilation`, `0` measured plans, `303` plan records (`13` `triton`), `pong` OK, rollback to `v2.4.0` clean (`0` errors, `0` measured plans). Digest `sha256:7f3061b35f0774d554791677c45f6becb8914a5605025ab2678cbb289a600ca0`.
+
+Raw files: [`results/k125-1x-v250-abba-20261201/`](../results/k125-1x-v250-abba-20261201/), [`results/k125g-1x-v250-gate-20261201/`](../results/k125g-1x-v250-gate-20261201/), [`results/k125p-1x-v250-prefill-profile-20261201/`](../results/k125p-1x-v250-prefill-profile-20261201/), [`results/k125s-1x-v250-ship-check-20261201/`](../results/k125s-1x-v250-ship-check-20261201/).
+
 ## Single Spark v2.4.0: HC down projection BF16 path and GDN prefill views (2026-10-16)
 
-Release 1× v2.4.0, the current default. No old build name.
+Release 1× v2.4.0 (default from 2026-10-16 to 2026-12-02). No old build name.
 
 v2.4.0 = v2.3.0 with two prefill changes. Each won its own A/B against v2.3.0 first (k100ab, k101s); k103 then measured
 them together.

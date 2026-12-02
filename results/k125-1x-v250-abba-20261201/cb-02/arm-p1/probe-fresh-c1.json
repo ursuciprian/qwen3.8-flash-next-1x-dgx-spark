@@ -1,0 +1,184 @@
+{
+ "label": "fresh-c1",
+ "args": {
+  "base": "http://127.0.0.1:8000",
+  "model": "qwen3.8-flash-next",
+  "corpus": "/home/nvidia/GEN-AI/tp1-v250/scripts/corpus-code.txt",
+  "depth": 256,
+  "new": 2048,
+  "max_tokens": 512,
+  "temperature": 0.0,
+  "repeats": 2,
+  "concurrency": 1,
+  "stall_ms": 250.0,
+  "trigger_cmd": "",
+  "trigger_repeat": 2,
+  "trigger_after_chunks": 20,
+  "offset": 104729,
+  "prompt": "",
+  "label": "fresh-c1",
+  "out": "/home/nvidia/GEN-AI/tp1-v250/abba-v250-dgx02/arm-p1/probe-fresh-c1.json"
+ },
+ "rows": [
+  {
+   "index": 0,
+   "ctx": {
+    "prompt_tokens": 266,
+    "completion_tokens": 512,
+    "ttft_s": 0.32968540099682286,
+    "decode_tps": 62.60376316468891,
+    "decode_tps_no_stalls": 62.60376316468891,
+    "gap_ms_p50": 55.7223150099162,
+    "gap_ms_p95": 60.61255600070581,
+    "gap_ms_max": 63.58912997529842,
+    "stalls": 0,
+    "stall_s": 0,
+    "accept_rate": 0.6267123287671232,
+    "prefix_hit_tokens": 0.0
+   },
+   "inf": {
+    "prompt_tokens": 2315,
+    "completion_tokens": 512,
+    "ttft_s": 1.0627951359783765,
+    "decode_tps": 61.14655560342063,
+    "decode_tps_no_stalls": 61.14655560342063,
+    "gap_ms_p50": 56.90079601481557,
+    "gap_ms_p95": 60.81217300379649,
+    "gap_ms_max": 62.23465900984593,
+    "stalls": 0,
+    "stall_s": 0,
+    "accept_rate": 0.6224489795918368,
+    "prefix_hit_tokens": 0.0
+   }
+  },
+  {
+   "index": 1,
+   "ctx": {
+    "prompt_tokens": 263,
+    "completion_tokens": 512,
+    "ttft_s": 0.34028317499905825,
+    "decode_tps": 70.02911154300448,
+    "decode_tps_no_stalls": 70.02911154300448,
+    "gap_ms_p50": 56.771530988044105,
+    "gap_ms_p95": 60.929638013476506,
+    "gap_ms_max": 62.48947000131011,
+    "stalls": 0,
+    "stall_s": 0,
+    "accept_rate": 0.751953125,
+    "prefix_hit_tokens": 0.0
+   },
+   "inf": {
+    "prompt_tokens": 2310,
+    "completion_tokens": 512,
+    "ttft_s": 1.1116232319909614,
+    "decode_tps": 65.4008274399592,
+    "decode_tps_no_stalls": 65.4008274399592,
+    "gap_ms_p50": 55.95275800442323,
+    "gap_ms_p95": 59.819037007400766,
+    "gap_ms_max": 63.44504599110223,
+    "stalls": 0,
+    "stall_s": 0,
+    "accept_rate": 0.670863309352518,
+    "prefix_hit_tokens": 0.0
+   }
+  }
+ ],
+ "summary": {
+  "ctx": {
+   "decode_tps": {
+    "mean": 66.3164373538467,
+    "min": 62.60376316468891,
+    "max": 70.02911154300448
+   },
+   "decode_tps_no_stalls": {
+    "mean": 66.3164373538467,
+    "min": 62.60376316468891,
+    "max": 70.02911154300448
+   },
+   "ttft_s": {
+    "mean": 0.33498428799794056,
+    "min": 0.32968540099682286,
+    "max": 0.34028317499905825
+   },
+   "gap_ms_p50": {
+    "mean": 56.24692299898015,
+    "min": 55.7223150099162,
+    "max": 56.771530988044105
+   },
+   "gap_ms_p95": {
+    "mean": 60.77109700709116,
+    "min": 60.61255600070581,
+    "max": 60.929638013476506
+   },
+   "gap_ms_max": {
+    "mean": 63.039299988304265,
+    "min": 62.48947000131011,
+    "max": 63.58912997529842
+   },
+   "accept_rate": {
+    "mean": 0.6893327268835616,
+    "min": 0.6267123287671232,
+    "max": 0.751953125
+   },
+   "prefix_hit_tokens": {
+    "mean": 0.0,
+    "min": 0.0,
+    "max": 0.0
+   },
+   "prompt_tokens": {
+    "mean": 264.5,
+    "min": 263,
+    "max": 266
+   },
+   "stalls_total": 0
+  },
+  "inf": {
+   "decode_tps": {
+    "mean": 63.27369152168991,
+    "min": 61.14655560342063,
+    "max": 65.4008274399592
+   },
+   "decode_tps_no_stalls": {
+    "mean": 63.27369152168991,
+    "min": 61.14655560342063,
+    "max": 65.4008274399592
+   },
+   "ttft_s": {
+    "mean": 1.087209183984669,
+    "min": 1.0627951359783765,
+    "max": 1.1116232319909614
+   },
+   "gap_ms_p50": {
+    "mean": 56.4267770096194,
+    "min": 55.95275800442323,
+    "max": 56.90079601481557
+   },
+   "gap_ms_p95": {
+    "mean": 60.31560500559863,
+    "min": 59.819037007400766,
+    "max": 60.81217300379649
+   },
+   "gap_ms_max": {
+    "mean": 62.83985250047408,
+    "min": 62.23465900984593,
+    "max": 63.44504599110223
+   },
+   "accept_rate": {
+    "mean": 0.6466561444721775,
+    "min": 0.6224489795918368,
+    "max": 0.670863309352518
+   },
+   "prefix_hit_tokens": {
+    "mean": 0.0,
+    "min": 0.0,
+    "max": 0.0
+   },
+   "prompt_tokens": {
+    "mean": 2312.5,
+    "min": 2310,
+    "max": 2315
+   },
+   "stalls_total": 0
+  }
+ }
+}

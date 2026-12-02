@@ -1,0 +1,5 @@
+abba-v250-dgx01   16K: control   2303 arm   2537 tok/s (+10.1%, noise 1.0%) better
+abba-v250-dgx01   64K: control   2139 arm   2368 tok/s (+10.7%, noise 2.0%) better
+abba-v250-dgx01  128K: control   1853 arm   1992 tok/s (+7.5%, noise 1.7%) better
+abba-v250-dgx01 COLD=PASS
+COLD_ALL=PASS

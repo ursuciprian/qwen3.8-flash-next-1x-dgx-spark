@@ -1,0 +1,19 @@
+k125g 2026-12-02: release quality gate on final 1x v2.5.0 recipe (ghcr.io/ursuciprian/spark-vllm-b12x:tp1v250-20261201-faacf4bd-2c447f57-warm, VLLM_QWEN38_FUSED_HC_UP=1, VLLM_FUSED_SHARED_EXPERT_GATE=1, VLLM_GDN_PREFILL_VIEWS=1), dgx-02.
+GATE=PASS
+boot 110s Directly load AOT compilation (plans measured 0, KV pool 993,754 tokens, Traceback 0)
+Hardmode: 93/100 (pass >= 88, 88 scenarios, T=0, thinking on)
+TC-45: 100.0 +- 0.0 / 100 (5 trials, Pass^5 100.0%)
+Fidelity:
+- depth   8000 | actual_tokens  15709 | exact 20 near 0 wrong 0 explore 0 no_call 0 | ttft 0.87s | lat  2.6s
+- depth  32000 | actual_tokens  61730 | exact 20 near 0 wrong 0 explore 0 no_call 0 | ttft 2.19s | lat  4.1s
+- depth  64000 | actual_tokens 122614 | exact 20 near 0 wrong 0 explore 0 no_call 0 | ttft 4.05s | lat  5.8s
+- depth 128000 | actual_tokens 245267 | exact 20 near 0 wrong 0 explore 0 no_call 0 | ttft 7.52s | lat  9.4s
+- depth 128000 seed 11 | actual_tokens 244166 | exact 20 near 0 wrong 0 explore 0 no_call 0 | ttft 8.59s | lat 10.5s
+- depth 128000 seed 13 | actual_tokens 244893 | exact 20 near 0 wrong 0 explore 0 no_call 0 | ttft 9.01s | lat 11.0s
+Stragglers (c5..c16):
+- c=5  round wall  5.6s | preemptions +0
+- c=6  round wall  6.1s | preemptions +0
+- c=7  round wall  6.1s | preemptions +0
+- c=8  round wall  6.3s | preemptions +0
+- c=12 round wall 11.0s | preemptions +0
+- c=16 round wall 12.6s | preemptions +0

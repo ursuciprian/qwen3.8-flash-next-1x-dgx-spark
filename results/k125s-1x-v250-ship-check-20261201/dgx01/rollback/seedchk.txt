@@ -1,0 +1,2 @@
+/home/nvidia/GEN-AI/tp1-v250/ship-dgx01/rollback/serve.log: attention.gdn 0 measured / 0 cached, attention.qsa 0 measured / 10 cached, gemm.blockscaled_precision 0 measured / 280 cached, moe.decode 0 measured / 280 cached, sequence.gdn_prefill 0 measured / 10 cached, sequence.ple_embedding 0 measured / 0 cached
+seed check PASS

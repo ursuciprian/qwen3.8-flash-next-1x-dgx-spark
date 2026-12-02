@@ -6,13 +6,13 @@ no host mounts and no `--trust`.
 
 | recipe | checkpoint revision | image | use |
 |---|---|---|---|
-| [`qwen3.8-flash-next-1x-dgx-spark`](qwen3.8-flash-next/qwen3.8-flash-next-1x-dgx-spark.yaml) | `03f4a057` | `k106s-20261017-a1ad1b69-5dad364d-10d0acc8-warm` | Current build, v2.4.0 (HC down projection BF16 path, GDN prefill views). |
-| [`qwen3.8-flash-next-1x-dgx-spark-previous`](qwen3.8-flash-next/qwen3.8-flash-next-1x-dgx-spark-previous.yaml) | `03f4a057` | `k95-20261013-b45fe867-5dad364d-warm` | Rollback: v2.3.0 (b12x large-row MXFP8 tile fix). |
+| [`qwen3.8-flash-next-1x-dgx-spark`](qwen3.8-flash-next/qwen3.8-flash-next-1x-dgx-spark.yaml) | `03f4a057` | `tp1v250-20261201-faacf4bd-2c447f57-warm` | Current build, v2.5.0 (MTP prefill GEMM, HC prefill fusion, CombineNorm grid, blockscaled dequant, shared expert gate fusion, C=8 MoE Triton planner). |
+| [`qwen3.8-flash-next-1x-dgx-spark-previous`](qwen3.8-flash-next/qwen3.8-flash-next-1x-dgx-spark-previous.yaml) | `03f4a057` | `k106s-20261017-a1ad1b69-5dad364d-10d0acc8-warm` | Rollback: v2.4.0 (HC down projection BF16 path, GDN prefill views). |
 
 ```sh
 sparkrun run qwen3.8-flash-next-1x-dgx-spark --hosts <spark> --solo
 ```
 
-Earlier builds (v2 to v2.2.0) are in [`archive/recipes/`](../archive/recipes/README.md); sparkrun does not scan it. Name
+Earlier builds (v2 to v2.3.0) are in [`archive/recipes/`](../archive/recipes/README.md); sparkrun does not scan it. Name
 history: [RENAMES.md](RENAMES.md). `scripts/validate_recipes.py` fails any recipe here that lacks `--revision`, uses an
 image without a registry host, or needs mods or volumes.

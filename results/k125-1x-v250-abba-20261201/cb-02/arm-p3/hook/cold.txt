@@ -1,0 +1,12 @@
+{"ttft_s": 6.524784564971924, "prompt_tokens": 16384, "len": 16384, "rep": 0}
+{"ttft_s": 6.439216136932373, "prompt_tokens": 16384, "len": 16384, "rep": 1}
+{"ttft_s": 6.5570387840271, "prompt_tokens": 16384, "len": 16384, "rep": 2}
+{"ttft_s": 27.265920162200928, "prompt_tokens": 65536, "len": 65536, "rep": 0}
+{"ttft_s": 27.290875673294067, "prompt_tokens": 65536, "len": 65536, "rep": 1}
+{"ttft_s": 27.18862509727478, "prompt_tokens": 65536, "len": 65536, "rep": 2}
+{"ttft_s": 64.25665926933289, "prompt_tokens": 131072, "len": 131072, "rep": 0}
+{"ttft_s": 65.10981941223145, "prompt_tokens": 131072, "len": 131072, "rep": 1}
+{"ttft_s": 65.12796521186829, "prompt_tokens": 131072, "len": 131072, "rep": 2}
+16384: n=3 prompt 16384 tok, TTFT mean 6.51 s min 6.44 s, 2518 tok/s (each [2511, 2544, 2499])
+65536: n=3 prompt 65536 tok, TTFT mean 27.25 s min 27.19 s, 2405 tok/s (each [2404, 2401, 2410])
+131072: n=3 prompt 131072 tok, TTFT mean 64.83 s min 64.26 s, 2022 tok/s (each [2040, 2013, 2013])

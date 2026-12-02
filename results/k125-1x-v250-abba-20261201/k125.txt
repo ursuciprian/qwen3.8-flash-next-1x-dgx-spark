@@ -1,0 +1,37 @@
+k125 2026-12-02: release ABBA comparing 1x v2.5.0 (tp1v250-20261201-faacf4bd-2c447f57-warm, VLLM_QWEN38_FUSED_HC_UP=1, VLLM_FUSED_SHARED_EXPERT_GATE=1) vs 1x v2.4.0 (k106s-20261017-a1ad1b69-5dad364d-10d0acc8-warm).
+
+Spark 1 (dgx-01, 4v4 = 8 boots, ctl:1 arm:1 arm:2 ctl:2 ctl:3 arm:3 arm:4 ctl:4):
+- RULE=PASS (VERDICT=PROMOTE)
+- COLD_ALL=PASS:
+  * 16K:  control 2303 (7.12 s) -> arm 2538 tok/s (6.46 s), +10.1% (noise 1.0%) better
+  * 64K:  control 2139 (30.64 s) -> arm 2368 tok/s (27.68 s), +10.7% (noise 2.0%) better
+  * 128K: control 1853 (70.74 s) -> arm 1992 tok/s (65.81 s), +7.5% (noise 1.7%) better
+- llama-benchy (T=1.0, 3 runs/boot, boot-level Welch 95% CI):
+  * pp2048 (c1): 1904.5 -> 2046.4 tok/s (+7.45%, CI [+6.15, +8.75], noise 1.38%) better
+  * tg512  (c1):   58.0 ->   59.7 tok/s (+2.96%, CI [-8.17, +14.08])
+  * tg512  (c4):  114.5 ->  113.7 tok/s (-0.62%, CI [-5.55, +4.32])
+  * tg512  (c8):  137.5 ->  144.1 tok/s (+4.79%, CI [-2.90, +12.48])
+- depth_decode_probe (T=0):
+  * fresh-c1: +2.83% (noise 5.41%, step -1.39%)
+  * fresh-c4: +0.90% (noise 1.81%, step -1.09%)
+  * fresh-c8: +2.45% (noise 3.23%, step -1.77%)
+- acceptance shift: pos 0 -0.002, pos 1 -0.000, pos 2 -0.000, pos 3 -0.001
+- all 8 boots: plans measured 0, KV pool 993,754 tokens, Directly load AOT compilation, min MemAvailable >= 14.02 GiB
+
+Spark 2 (dgx-02, 3v3 = 6 boots, ctl:1 arm:1 arm:2 ctl:2 ctl:3 arm:3):
+- RULE=PASS (VERDICT=PROMOTE)
+- COLD_ALL=PASS:
+  * 16K:  control 2285 (7.17 s) -> arm 2518 tok/s (6.51 s), +10.2% (noise 1.6%) better
+  * 64K:  control 2151 (30.48 s) -> arm 2401 tok/s (27.30 s), +11.6% (noise 2.1%) better
+  * 128K: control 1868 (70.18 s) -> arm 2024 tok/s (64.75 s), +8.4% (noise 1.0%) better
+- llama-benchy (T=1.0, 3 runs/boot, boot-level Welch 95% CI):
+  * pp2048 (c1): 1901.3 -> 2046.3 tok/s (+7.62%, CI [+5.02, +10.23], noise 1.00%) better
+  * tg512  (c1):   59.3 ->   57.5 tok/s (-2.99%, CI [-19.41, +13.44])
+  * tg512  (c4):  118.5 ->  113.4 tok/s (-4.30%, CI [-15.25, +6.65])
+  * tg512  (c8):  138.9 ->  147.0 tok/s (+5.88%, CI [-5.26, +17.02])
+- depth_decode_probe (T=0):
+  * fresh-c1: +2.68% (noise 6.17%, step -0.90%)
+  * fresh-c4: +0.02% (noise 1.71%, step -1.20%)
+  * fresh-c8: +1.95% (noise 1.79%, step -3.24%) better
+- acceptance shift: pos 0 -0.010, pos 1 -0.016, pos 2 -0.020, pos 3 -0.016
+- all 6 boots: plans measured 0, KV pool 993,754 tokens, Directly load AOT compilation, min MemAvailable >= 14.05 GiB
