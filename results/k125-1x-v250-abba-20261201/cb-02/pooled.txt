@@ -1,0 +1,40 @@
+== acceptance per draft position (T=0 probe cells, pooled)
+  pos 0: control 0.858 arm 0.848 shift -0.010
+  pos 1: control 0.709 arm 0.694 shift -0.016
+  pos 2: control 0.585 arm 0.565 shift -0.020
+  pos 3: control 0.476 arm 0.460 shift -0.016
+== cells: arm vs control % (noise = the cell's noise band, %)
+  probe  fresh-c1      +2.68%  noise  6.17%            n=6 CI [-2.3,+8.5] control boot-to-boot -6.17%, step -0.90%
+  probe  fresh-c4      +0.02%  noise  1.71%            n=24 CI [-1.8,+1.7] control boot-to-boot +1.22%, step -1.20%
+  probe  fresh-c8      +1.95%  noise  1.79%  better    n=48 CI [+0.5,+3.4] control boot-to-boot +1.79%, step -3.24%
+  benchy pp2048 (c1)   +7.62%  noise  1.00%  better    control 1901.3 arm 2046.3 t/s (boots 3/3)
+  benchy tg512 (c1)    -2.99%  noise  6.71%            control 59.3 arm 57.5 t/s (boots 3/3)
+  benchy tg512 (c4)    -4.30%  noise  7.55%            control 118.5 arm 113.4 t/s (boots 3/3)
+  benchy tg512 (c8)    +5.88%  noise  9.49%            control 138.9 arm 147.0 t/s (boots 3/3)
+== logits_equiv (reported, not judged)
+  self  ctl-p3 a/b: 11/20 prompts identical, |dlogprob| mean 0.0348 max 0.5636
+  self  ctl-p4 a/b: 10/20 prompts identical, |dlogprob| mean 0.0440 max 0.4885
+  self  ctl-p5 a/b: 13/20 prompts identical, |dlogprob| mean 0.0328 max 0.4772
+  self  arm-p3 a/b: 13/20 prompts identical, |dlogprob| mean 0.0383 max 0.7587
+  self  arm-p4 a/b: 10/20 prompts identical, |dlogprob| mean 0.0383 max 0.4690
+  self  arm-p5 a/b: 9/20 prompts identical, |dlogprob| mean 0.0269 max 0.3307
+  cross ctl-p3/arm-p3: 13/20 prompts identical, |dlogprob| mean 0.0403 max 0.6092
+  cross ctl-p4/arm-p4: 12/20 prompts identical, |dlogprob| mean 0.0327 max 0.4770
+  cross ctl-p5/arm-p5: 11/20 prompts identical, |dlogprob| mean 0.0485 max 0.7386
+better: probe fresh-c8 +1.95% (noise 1.79%); benchy pp2048 (c1) +7.62% (noise 1.00%)
+VERDICT=PROMOTE
+== boot-level Welch 95% CI, benchy cells (rule: a whole CI below -1% is worse, as a noise-band worse)
+  pp2048 (c1)   +7.62%  CI [+5.02,+10.23]  control 1902.1 1900.5 1901.5 | arm 2026.1 2046.7 2066.0
+  tg512 (c1)    -2.99%  CI [-19.41,+13.44]  control 57.7 60.9 59.2 | arm 57.1 61.3 54.2
+  tg512 (c4)    -4.30%  CI [-15.25,+6.65]  control 113.1 120.2 122.1 | arm 115.9 112.5 111.7
+  tg512 (c8)    +5.88%  CI [-5.26,+17.02]  control 133.8 146.9 135.9 | arm 151.6 146.9 142.5
+== post checks per boot
+  ctl-p3 -> /home/nvidia/GEN-AI/tp1-v250/abba-v250-dgx02/ctl-p1: kv 993,754 ok
+  ctl-p4 -> /home/nvidia/GEN-AI/tp1-v250/abba-v250-dgx02/ctl-p2: kv 993,754 ok
+  ctl-p5 -> /home/nvidia/GEN-AI/tp1-v250/abba-v250-dgx02/ctl-p3: kv 993,754 ok
+  arm-p3 -> /home/nvidia/GEN-AI/tp1-v250/abba-v250-dgx02/arm-p1: kv 993,754 ok
+  arm-p4 -> /home/nvidia/GEN-AI/tp1-v250/abba-v250-dgx02/arm-p2: kv 993,754 ok
+  arm-p5 -> /home/nvidia/GEN-AI/tp1-v250/abba-v250-dgx02/arm-p3: kv 993,754 ok
+worse: none
+better: probe  fresh-c8      +1.95%  noise  1.79%  better    n=48 CI [+0.5,+3.4] control boot-to-boot +1.79%, step -3.24%; benchy pp2048 (c1)   +7.62%  noise  1.00%  better    control 1901.3 arm 2046.3 t/s (boots 3/3)
+RULE=PASS

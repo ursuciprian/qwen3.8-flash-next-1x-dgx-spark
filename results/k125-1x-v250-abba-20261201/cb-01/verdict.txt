@@ -1,0 +1,28 @@
+== acceptance per draft position (T=0 probe cells, pooled)
+  pos 0: control 0.853 arm 0.851 shift -0.002
+  pos 1: control 0.703 arm 0.702 shift -0.000
+  pos 2: control 0.579 arm 0.578 shift -0.000
+  pos 3: control 0.473 arm 0.471 shift -0.001
+== cells: arm vs control % (noise = the cell's noise band, %)
+  probe  fresh-c1      +2.83%  noise  5.41%            n=8 CI [-3.1,+7.7] control boot-to-boot +3.38%, step -1.39%
+  probe  fresh-c4      +0.90%  noise  1.81%            n=32 CI [-0.9,+2.7] control boot-to-boot -1.59%, step -1.09%
+  probe  fresh-c8      +2.45%  noise  3.23%            n=64 CI [+1.3,+3.6] control boot-to-boot -3.23%, step -1.77%
+  benchy pp2048 (c1)   +7.45%  noise  1.38%  better    control 1904.5 arm 2046.4 t/s (boots 4/4)
+  benchy tg512 (c1)    +2.96%  noise 13.39%            control 58.0 arm 59.7 t/s (boots 4/4)
+  benchy tg512 (c4)    -0.62%  noise  6.04%            control 114.5 arm 113.7 t/s (boots 4/4)
+  benchy tg512 (c8)    +4.79%  noise 10.93%            control 137.5 arm 144.1 t/s (boots 4/4)
+== logits_equiv (reported, not judged)
+  self  ctl-p1 a/b: 11/20 prompts identical, |dlogprob| mean 0.0316 max 0.5472
+  self  ctl-p2 a/b: 9/20 prompts identical, |dlogprob| mean 0.0340 max 0.3319
+  self  ctl-p3 a/b: 11/20 prompts identical, |dlogprob| mean 0.0378 max 0.5298
+  self  ctl-p4 a/b: 11/20 prompts identical, |dlogprob| mean 0.0380 max 0.4545
+  self  arm-p1 a/b: 12/20 prompts identical, |dlogprob| mean 0.0384 max 0.3611
+  self  arm-p2 a/b: 12/20 prompts identical, |dlogprob| mean 0.0467 max 0.6762
+  self  arm-p3 a/b: 11/20 prompts identical, |dlogprob| mean 0.0426 max 0.5777
+  self  arm-p4 a/b: 13/20 prompts identical, |dlogprob| mean 0.0442 max 0.6189
+  cross ctl-p1/arm-p1: 14/20 prompts identical, |dlogprob| mean 0.0350 max 0.5297
+  cross ctl-p2/arm-p2: 12/20 prompts identical, |dlogprob| mean 0.0417 max 0.6728
+  cross ctl-p3/arm-p3: 7/20 prompts identical, |dlogprob| mean 0.0370 max 0.5896
+  cross ctl-p4/arm-p4: 12/20 prompts identical, |dlogprob| mean 0.0357 max 0.6606
+better: benchy pp2048 (c1) +7.45% (noise 1.38%)
+VERDICT=PROMOTE

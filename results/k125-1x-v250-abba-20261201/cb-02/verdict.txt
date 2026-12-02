@@ -1,0 +1,25 @@
+== acceptance per draft position (T=0 probe cells, pooled)
+  pos 0: control 0.858 arm 0.848 shift -0.010
+  pos 1: control 0.709 arm 0.694 shift -0.016
+  pos 2: control 0.585 arm 0.565 shift -0.020
+  pos 3: control 0.476 arm 0.460 shift -0.016
+== cells: arm vs control % (noise = the cell's noise band, %)
+  probe  fresh-c1      +2.68%  noise  6.17%            n=6 CI [-2.3,+8.5] control boot-to-boot -6.17%, step -0.90%
+  probe  fresh-c4      +0.02%  noise  1.71%            n=24 CI [-1.8,+1.7] control boot-to-boot +1.22%, step -1.20%
+  probe  fresh-c8      +1.95%  noise  1.79%  better    n=48 CI [+0.5,+3.4] control boot-to-boot +1.79%, step -3.24%
+  benchy pp2048 (c1)   +7.62%  noise  1.00%  better    control 1901.3 arm 2046.3 t/s (boots 3/3)
+  benchy tg512 (c1)    -2.99%  noise  6.71%            control 59.3 arm 57.5 t/s (boots 3/3)
+  benchy tg512 (c4)    -4.30%  noise  7.55%            control 118.5 arm 113.4 t/s (boots 3/3)
+  benchy tg512 (c8)    +5.88%  noise  9.49%            control 138.9 arm 147.0 t/s (boots 3/3)
+== logits_equiv (reported, not judged)
+  self  ctl-p1 a/b: 11/20 prompts identical, |dlogprob| mean 0.0348 max 0.5636
+  self  ctl-p2 a/b: 10/20 prompts identical, |dlogprob| mean 0.0440 max 0.4885
+  self  ctl-p3 a/b: 13/20 prompts identical, |dlogprob| mean 0.0328 max 0.4772
+  self  arm-p1 a/b: 13/20 prompts identical, |dlogprob| mean 0.0383 max 0.7587
+  self  arm-p2 a/b: 10/20 prompts identical, |dlogprob| mean 0.0383 max 0.4690
+  self  arm-p3 a/b: 9/20 prompts identical, |dlogprob| mean 0.0269 max 0.3307
+  cross ctl-p1/arm-p1: 13/20 prompts identical, |dlogprob| mean 0.0403 max 0.6092
+  cross ctl-p2/arm-p2: 12/20 prompts identical, |dlogprob| mean 0.0327 max 0.4770
+  cross ctl-p3/arm-p3: 11/20 prompts identical, |dlogprob| mean 0.0485 max 0.7386
+better: probe fresh-c8 +1.95% (noise 1.79%); benchy pp2048 (c1) +7.62% (noise 1.00%)
+VERDICT=PROMOTE

@@ -1,0 +1,24 @@
+{
+ "seed": "v240prof",
+ "corpus_tokens": 28959,
+ "rows": [
+  {
+   "ttft_s": 7.297398090362549,
+   "prompt_tokens": 16384,
+   "len": 16384,
+   "rep": 0
+  }
+ ],
+ "summary": {
+  "16384": {
+   "n": 1,
+   "prompt_tokens": 16384,
+   "ttft_mean_s": 7.297398090362549,
+   "ttft_min_s": 7.297398090362549,
+   "tok_s": 2245.18380347618,
+   "tok_s_each": [
+    2245
+   ]
+  }
+ }
+}

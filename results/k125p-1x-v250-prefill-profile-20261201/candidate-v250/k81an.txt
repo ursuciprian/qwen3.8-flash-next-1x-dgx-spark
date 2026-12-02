@@ -1,0 +1,64 @@
+== dp0_pp0_tp0_dcp0_ep0_rank0.1796152482297372056.pt.trace.json.gz: 4 prefill chunks (6048, 6048, 3024, 1264 tokens), GPU time per op class
+op class                                       chunk1 ms   chunk2 ms   chunk3 ms   chunk4 ms  us/token  % busy  TFLOPS
+routed MoE (b12x NVFP4 W4A4)                       589.2       587.6       423.8       333.3     118.0   31.7%    40.0
+attention (QSA indexer + sparse)                   319.2       369.1       200.5        87.7      59.6   16.0%        
+GDN core (conv, chunk delta, norm)                 215.8       219.3       110.0        49.2      36.3    9.8%        
+norms / hyperconnection                            189.3       189.0        92.5        39.9      31.2    8.4%        
+fused elementwise (inductor)                       164.9       163.5        85.3        38.3      27.6    7.4%        
+dense: GDN in_proj (qkvz+ba)                       148.5       150.4        74.6        33.8      24.9    6.7%   122.2
+dense: b12x other                                  133.2       130.3        68.7        32.6      22.3    6.0%        
+MTP drafter (prefill)                               79.7        82.7        46.8        25.4      14.3    3.9%        
+dense: GDN out_proj                                 89.2        89.2        37.4        14.3      14.0    3.8%    80.7
+shared expert + router                              76.7        76.9        35.0        12.9      12.3    3.3%    48.6
+dense: attention o_proj                             37.6        39.0        21.7         6.9       6.4    1.7%    58.8
+sampler / bookkeeping                                7.9         8.0         8.0         7.1       1.9    0.5%        
+PLE embedding                                        8.9         9.8         4.7         1.7       1.5    0.4%        
+step setup (inputs, KV, metadata)                    2.4         4.1         3.5         2.9       0.8    0.2%        
+dense: BF16 cuBLAS in compiled graph                 4.8         4.6         2.3         1.0       0.8    0.2%        
+GPU busy (sum of kernels)                         2067.5      2123.5      1214.8       686.9     371.9
+GPU idle inside the step                           180.4       219.1       111.2        57.8      34.7
+step span (first kernel to last)                  2247.0      2341.0      1325.6       741.8     406.2
+GPU idle between prefill chunks (CPU scheduling under the profiler): 0.0, 0.0, 0.0 ms
+
+      ms  calls  class | kernel | input dims of the innermost op
+  1932.8    192  routed MoE (b12x NVFP4 W4A4) | kernel_cutlass_kernel_b12xmoe_sharedkernelssiluMoEDynamicKernelSilu_ob | [[114624, 1280, 1], [146718720], [18350080], [1, 2560], [81920], [81920], [1], [1], [1], [1], [1], [8955], [8955], [8955
+   769.6     48  attention (QSA indexer + sparse) | kernel_cutlass_kernel_b12xattentionpaged_selected_forward_SelectedPosi | [[], [6048, 24, 256], [6048, 4, 128], [6048, 128], [6048], [6048], [6048, 3], [8], [9], [8], [8], [201883904], [4568, 30
+   447.4    380  norms / hyperconnection | kernel_cutlass_kernel_b12xnormhyperconnection_cute_PackedCombineNorm_o | [[6048, 10240], [6048, 2560], [6048, 4], [10240], [], []]
+   390.0    288  dense: GDN in_proj (qkvz+ba) | kernel_cutlass_kernel_b12x_libdense_gemmDenseGemmKernel_object_at__Cop | [[6048, 2560], [16384, 2560], [32, 4, 128, 4, 20, 1], [], [], [22675712], [], [], [], []]
+   354.3    388  fused elementwise (inductor) | _hc_up_gate_mean_prefill_kernel | [[6048, 320], [6048, 10240], [8192, 2560], [], [], [], [], []]
+   197.0    291  dense: b12x other | nvjet_sm121_tss_mma_128x192x64_2_32x96x64_tmaAB_bz_TNNN | [[6048, 10240], [10240, 336], []]
+   178.5    288  GDN core (conv, chunk delta, norm) | kernel_cutlass_kernel_b12xsequence_shareddelta_prefill_cute_kernels_Re | [[6048, 16384], [6048, 96], [6048, 48, 128], []]
+   177.6    144  dense: GDN out_proj | kernel_cutlass_kernel_b12x_libdense_gemmDenseGemmKernel_object_at__Cop | [[6048, 6144], [2560, 6144], [32, 4, 20, 4, 48, 1], [], [], [52068608], [], [], [], []]
+   173.3    288  GDN core (conv, chunk delta, norm) | kernel_cutlass_kernel_b12xsequence_shareddelta_prefill_cute_kernels_Pr | [[6048, 16384], [6048, 96], [6048, 48, 128], []]
+   120.0     48  attention (QSA indexer + sparse) | kernel_cutlass_kernel_b12xattentionqsa_score_cute_RepresentativeScoreK | [[], [6048, 24, 256], [6048, 4, 128], [6048, 128], [6048], [6048], [6048, 3], [8], [9], [8], [8], [201883904], [4568, 30
+   120.0    144  GDN core (conv, chunk delta, norm) | _causal_conv1d_fwd_kernel | [[6048, 16384], [6048, 96], [6048, 48, 128], []]
+   118.4    144  GDN core (conv, chunk delta, norm) | layer_norm_fwd_kernel | [[6048, 16384], [6048, 96], [6048, 48, 128], []]
+   110.4     97  dense: b12x other | kernel_cutlass_kernel_b12x_libdense_gemmDenseGemmKernel_object_at__Cop | [[6048, 2560], [13312, 2560], [32, 4, 104, 4, 20, 1], [], [], [22479104], [], [], [], []]
+    77.8    384  shared expert + router | kernel_cutlass_kernel_b12x_libdense_gemmDenseGemmKernel_object_at__Cop | [[6048, 2560], [1280, 2560], [32, 4, 10, 4, 20, 1], [], [], [21709056], [], [], [], []]
+    63.7      4  MTP drafter (prefill) | kernel_cutlass_kernel_b12xattentionpaged_selected_forward_SelectedPosi | [[], [6048, 24, 256], [6048, 4, 128], [6048, 128], [6048], [6048], [6048, 3], [8], [9], [8], [8], [201883904], [4568, 30
+    59.5     47  dense: attention o_proj | kernel_cutlass_kernel_b12x_libdense_gemmDenseGemmKernel_object_at__Cop | [[6048, 6144], [2560, 6144], [32, 4, 20, 4, 48, 1], [], [], [52068608], [], [], [], []]
+    52.5    144  dense: GDN out_proj | _quantize | [[6048, 6144], [2560, 6144], [32, 4, 20, 4, 48, 1], [], [], [52068608], [], [], [], []]
+    49.5    192  shared expert + router | _fused_shared_expert_gate_mul_kernel | [[6048, 2560], [6048, 2560], [6048, 2560], [], [], [], []]
+    45.6      4  MTP drafter (prefill) | kernel_cutlass_kernel_b12xmoe_sharedkernelsw4a16kernelW4A16FusedMoeKer | [[6048, 2560], [6048, 2560], [6048, 2560], [], [], [], []]
+    33.0    140  norms / hyperconnection | triton_poi_fused_add_hyperconnection_combine_norm_slice_0 | [[6048, 2560], [6048, 2560], []]
+    29.5     48  dense: attention o_proj | triton_poi_fused_b12x_blockscaled_linear_mul_sigmoid_view_0 | [[6048, 24, 256], [6048, 6144], [6048, 6144], []]
+    27.0    384  shared expert + router | _quantize | [[6048, 2560], [1280, 2560], [32, 4, 10, 4, 20, 1], [], [], [21709056], [], [], [], []]
+    25.5    144  shared expert + router | nvjet_sm121_tst_mma_128x128x64_3_32x64x64_tmaAB_bz_TNNN | [[6048, 2560], [2560, 512]]
+    25.4     48  fused elementwise (inductor) | triton_poi_fused_4 | [[6048, 13312], [6048, 24, 1], [256], [6048, 32], [6048, 32], [6048, 2, 1], [256], [6048, 24, 64], [6048, 24, 192], [604
+    24.6     48  attention (QSA indexer + sparse) | kernel_cutlass_kernel_b12xattentiondsa_indexertiled_topkDSATiledTopkKe | [[], [6048, 24, 256], [6048, 4, 128], [6048, 128], [6048], [6048], [6048, 3], [8], [9], [8], [8], [201883904], [4568, 30
+    22.0    100  fused elementwise (inductor) | triton_poi_fused_zeros_1 | [[6048, 48, 128], []]
+    20.1    388  dense: b12x other | _dequant_mxfp8_kernel | [[6048, 10240], [336, 10240], [32, 4, 3, 4, 80, 1], [], [], [860160], [], [], [], []]
+    19.8     48  fused elementwise (inductor) | triton_poi_fused_1 | [[6048, 13312], [6048, 24, 256], []]
+    17.8      8  MTP drafter (prefill) | kernel_cutlass_kernel_b12xsequencemtp_feedback_cute_prefillMTPPrefillB | [[6048, 2560], [6048, 4, 2560], [2560], [10240], [2560, 2560], [2560, 2560], [251789312], [6048, 4, 2560], [], []]
+    17.3    144  dense: GDN in_proj (qkvz+ba) | _quantize | [[6048, 2560], [16384, 2560], [32, 4, 128, 4, 20, 1], [], [], [22675712], [], [], [], []]
+    17.2     97  dense: b12x other | nvjet_sm121_tss_mma_96x128x64_3_48x32x64_tmaAB_bz_TNNN | [[1264, 10240], [10240, 336], []]
+    17.2     48  attention (QSA indexer + sparse) | _emit_stable_topk_kernel | [[], [6048, 24, 256], [6048, 4, 128], [6048, 128], [6048], [6048], [6048, 3], [8], [9], [8], [8], [201883904], [4568, 30
+    16.2     47  dense: attention o_proj | _quantize | [[6048, 6144], [2560, 6144], [32, 4, 20, 4, 48, 1], [], [], [52068608], [], [], [], []]
+    15.1      8  MTP drafter (prefill) | kernel_cutlass_kernel_b12x_libdense_gemmDenseGemmKernel_object_at__Cop | [[1, 2560], [248320, 2560], [32, 4, 1940, 4, 20, 1], [], [], [19865600], [], [], [], []]
+    14.4     97  dense: b12x other | _quantize | [[6048, 2560], [13312, 2560], [32, 4, 104, 4, 20, 1], [], [], [22479104], [], [], [], []]
+    12.3      5  MTP drafter (prefill) | void cutlass::Kernel2<cutlass_80_tensorop_bf16_s16816gemm_relu_bf16_12 | [[6048, 2560], [2560, 13312]]
+    11.4     48  fused elementwise (inductor) | triton_red_fused_2 | [[6048, 13312], [6048, 24, 1], [6048, 2, 1], [], []]
+    11.3     48  norms / hyperconnection | triton_poi_fused_add_hyperconnection_combine_norm_slice_1 | [[6048, 2560], [6048, 2560], []]
+    10.9     84  sampler / bookkeeping | kernel_cutlass_kernel_b12x_libdense_gemmDenseGemmKernel_object_at__Cop | 
+    10.1     48  attention (QSA indexer + sparse) | _count_stable_topk_candidates_kernel | [[], [6048, 24, 256], [6048, 4, 128], [6048, 128], [6048], [6048], [6048, 3], [8], [9], [8], [8], [201883904], [4568, 30
+

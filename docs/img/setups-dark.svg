@@ -699,23 +699,55 @@ z
    </g>
    <g id="patch_11">
     <path d="M 140.4 399.5064 
-L 320.482583 399.5064 
-L 320.482583 387.4536 
+L 338.588484 399.5064 
+L 338.588484 387.4536 
 L 140.4 387.4536 
 z
 " clip-path="url(#pfbb59ff95c)" style="fill: #d95926; opacity: 0.5"/>
    </g>
    <g id="text_9">
-    <!-- 7.1 -->
+    <!-- 6.5 -->
     <g style="fill: #e6edf3" transform="translate(372.733333 378.22335) scale(0.115 -0.115)">
-     <use xlink:href="#Inter-SemiBold-546"/>
-     <use xlink:href="#Inter-SemiBold-5de" transform="translate(45.125 0)"/>
-     <use xlink:href="#Inter-SemiBold-53e" transform="translate(68.125 0)"/>
+     <defs>
+      <path id="Inter-SemiBold-543" d="M 1931 -63 
+Q 1475 -63 1117 109 
+Q 759 281 550 579 
+Q 341 878 328 1263 
+L 1141 1263 
+Q 1156 975 1384 795 
+Q 1613 616 1931 616 
+Q 2303 616 2545 866 
+Q 2788 1116 2788 1509 
+Q 2788 1906 2539 2164 
+Q 2291 2422 1906 2422 
+Q 1694 2422 1492 2342 
+Q 1291 2263 1172 2134 
+L 416 2256 
+L 659 4656 
+L 3353 4656 
+L 3353 3956 
+L 1350 3956 
+L 1219 2719 
+L 1244 2719 
+Q 1375 2872 1611 2970 
+Q 1847 3069 2128 3069 
+Q 2550 3069 2883 2870 
+Q 3216 2672 3406 2323 
+Q 3597 1975 3597 1528 
+Q 3597 1066 3384 706 
+Q 3172 347 2797 142 
+Q 2422 -63 1931 -63 
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#Inter-SemiBold-545"/>
+     <use xlink:href="#Inter-SemiBold-5de" transform="translate(60.84375 0)"/>
+     <use xlink:href="#Inter-SemiBold-543" transform="translate(91.8125 0)"/>
     </g>
    </g>
    <g id="text_10">
     <!-- 5.6 -->
-    <g style="fill: #9198a1" transform="translate(326.149249 397.66335) scale(0.115 -0.115)">
+    <g style="fill: #9198a1" transform="translate(344.255151 397.66335) scale(0.115 -0.115)">
      <defs>
       <path id="Inter-Regular-5de" d="M 922 -41 
 Q 747 -41 623 82 

@@ -1,0 +1,9 @@
+layers: all 112 layers of ghcr.io/ursuciprian/spark-vllm-b12x:tp1v250-20261201-faacf4bd-2c447f57 are the first layers of ghcr.io/ursuciprian/spark-vllm-b12x:tp1v250-20261201-faacf4bd-2c447f57-warm (total 118)
+vllm+b12x python tree sha256: tested 0ad46a805f8d4b2fac621bb9e3d9ad7785a6694788c3634c6ddc3b393095a1ab, release 0ad46a805f8d4b2fac621bb9e3d9ad7785a6694788c3634c6ddc3b393095a1ab
+markers (b12x-source-commit vllm-overlay-commit): faacf4bdd9399cb5011b224015b905f505c83992 2c447f57b05986d591b48664b8ce5f0f3cacb39d
+AOT 02a129d0 156871dda87b, 9824d387 ab6673df5bdf, d257ac15 f99ea9eaa6fb
+plan 33d9b32e caf7f1ec05782f4a (303 records, 13 triton dynamic MoE records)
+MTP vocab /opt/mtp-vocab/ids-v2-K131072.txt.gz sha256: fc40970533741fc14217879a5f5385897f4126bd1d7ce23ed0268236b4b8cf7b
+draft_vocab AGPL non-py files: 0
+digest ghcr.io/ursuciprian/spark-vllm-b12x@sha256:7f3061b35f0774d554791677c45f6becb8914a5605025ab2678cbb289a600ca0
+Id sha256:00aa820d66fd0619e2fc1c2d6e662b0dd3468643db69d3b7613de4fd96235ee2 on both dgx-01 and dgx-02

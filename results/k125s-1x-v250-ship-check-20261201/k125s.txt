@@ -1,0 +1,23 @@
+k125s 2026-12-02: 1x v2.5.0 fresh-user ship checks on both Sparks + v2.4.0 rollback check, image ghcr.io/ursuciprian/spark-vllm-b12x:tp1v250-20261201-faacf4bd-2c447f57-warm (:1x-v2.5.0): PASS
+digest: ghcr.io/ursuciprian/spark-vllm-b12x@sha256:7f3061b35f0774d554791677c45f6becb8914a5605025ab2678cbb289a600ca0
+image id: sha256:00aa820d66fd0619e2fc1c2d6e662b0dd3468643db69d3b7613de4fd96235ee2 on both dgx-01 and dgx-02
+layers: all 112 layers of ghcr.io/ursuciprian/spark-vllm-b12x:tp1v250-20261201-faacf4bd-2c447f57 are the first layers of :tp1v250-20261201-faacf4bd-2c447f57-warm (total 118)
+vllm+b12x python tree sha256: tested 0ad46a805f8d4b2fac621bb9e3d9ad7785a6694788c3634c6ddc3b393095a1ab, release 0ad46a805f8d4b2fac621bb9e3d9ad7785a6694788c3634c6ddc3b393095a1ab
+markers (b12x-source-commit vllm-overlay-commit): faacf4bdd9399cb5011b224015b905f505c83992 2c447f57b05986d591b48664b8ce5f0f3cacb39d
+seed: AOT 02a129d0 156871dda87b, 9824d387 ab6673df5bdf, d257ac15 f99ea9eaa6fb; plan 33d9b32e caf7f1ec05782f4a (303 records, 13 triton dynamic MoE records)
+MTP vocab /opt/mtp-vocab/ids-v2-K131072.txt.gz sha256: fc40970533741fc14217879a5f5385897f4126bd1d7ce23ed0268236b4b8cf7b; draft_vocab AGPL non-py files: 0
+recipe env: VLLM_CACHE_ROOT=/cache/runtime/vllm-b12x-faacf4bd-2c447f57 B12X_COMPILE_CACHE_DIR=/cache/runtime/b12x-faacf4bd VLLM_QWEN38_FUSED_HC_UP=1 VLLM_FUSED_SHARED_EXPERT_GATE=1 VLLM_GDN_PREFILL_VIEWS=1
+
+dgx-01 (fresh-user cache boot + v2.4.0 rollback check):
+- cleared v2.5.0 cache roots while preserving v2.4.0 cache
+- boot1: health after 216 s, pong=pong, seed check PASS
+- facts: aot_load=2 dynamo=0 saved_aot=0 compiled_again=0, kv_993754=1 views=0 mxfp8_copies=72 traceback=0, plan_records=303 plan_triton=13
+- fresh-c8 acceptance per position (T=0): 0.845 0.684 0.565 0.453
+- task.csv: pp2048 (c1) 2057.47 ± 8.63, tg512 (c1) 56.45 ± 2.46, pp2048 (c8) 2568.40 ± 30.82, tg512 (c8) 141.96 ± 3.15
+- rollback to v2.4.0 (recipes/qwen3.8-flash-next/qwen3.8-flash-next-1x-dgx-spark-previous.yaml): UP=141 s, seed check PASS, aot=2, valerr=0
+
+dgx-02 (fresh-user cache boot):
+- boot1: health after 236 s (110 s subsequent warm boot), pong=pong, seed check PASS
+- facts: aot_load=2 dynamo=0 saved_aot=0 compiled_again=0, kv_993754=1 views=0 mxfp8_copies=72 traceback=0, plan_records=303 plan_triton=13
+- fresh-c8 acceptance per position (T=0): 0.845 0.691 0.565 0.463
+- task.csv: pp2048 (c1) 2034.95 ± 18.27, tg512 (c1) 58.72 ± 0.77, pp2048 (c8) 2498.17 ± 73.89, tg512 (c8) 138.52 ± 7.16

@@ -1,0 +1,184 @@
+{
+ "label": "fresh-c1",
+ "args": {
+  "base": "http://127.0.0.1:8000",
+  "model": "qwen3.8-flash-next",
+  "corpus": "/home/nvidia/GEN-AI/tp1-v250/scripts/corpus-code.txt",
+  "depth": 256,
+  "new": 2048,
+  "max_tokens": 512,
+  "temperature": 0.0,
+  "repeats": 2,
+  "concurrency": 1,
+  "stall_ms": 250.0,
+  "trigger_cmd": "",
+  "trigger_repeat": 2,
+  "trigger_after_chunks": 20,
+  "offset": 104729,
+  "prompt": "",
+  "label": "fresh-c1",
+  "out": "/home/nvidia/GEN-AI/tp1-v250/abba-v250-dgx02/ctl-p1/probe-fresh-c1.json"
+ },
+ "rows": [
+  {
+   "index": 0,
+   "ctx": {
+    "prompt_tokens": 266,
+    "completion_tokens": 512,
+    "ttft_s": 0.314917684008833,
+    "decode_tps": 60.900974385259055,
+    "decode_tps_no_stalls": 60.900974385259055,
+    "gap_ms_p50": 56.66135001229122,
+    "gap_ms_p95": 61.004602001048625,
+    "gap_ms_max": 62.435363011900336,
+    "stalls": 0,
+    "stall_s": 0,
+    "accept_rate": 0.6131756756756757,
+    "prefix_hit_tokens": 0.0
+   },
+   "inf": {
+    "prompt_tokens": 2315,
+    "completion_tokens": 512,
+    "ttft_s": 1.1395473979937378,
+    "decode_tps": 65.40199024134088,
+    "decode_tps_no_stalls": 65.40199024134088,
+    "gap_ms_p50": 57.21054501191247,
+    "gap_ms_p95": 61.185611004475504,
+    "gap_ms_max": 64.64635199517943,
+    "stalls": 0,
+    "stall_s": 0,
+    "accept_rate": 0.6948529411764706,
+    "prefix_hit_tokens": 0.0
+   }
+  },
+  {
+   "index": 1,
+   "ctx": {
+    "prompt_tokens": 263,
+    "completion_tokens": 512,
+    "ttft_s": 0.32348881699726917,
+    "decode_tps": 64.58802575114807,
+    "decode_tps_no_stalls": 64.58802575114807,
+    "gap_ms_p50": 57.113407499855384,
+    "gap_ms_p95": 61.74383600591682,
+    "gap_ms_max": 63.92356299329549,
+    "stalls": 0,
+    "stall_s": 0,
+    "accept_rate": 0.677536231884058,
+    "prefix_hit_tokens": 0.0
+   },
+   "inf": {
+    "prompt_tokens": 2310,
+    "completion_tokens": 512,
+    "ttft_s": 1.201138575997902,
+    "decode_tps": 63.9955583604209,
+    "decode_tps_no_stalls": 63.9955583604209,
+    "gap_ms_p50": 57.401488011237234,
+    "gap_ms_p95": 61.94754899479449,
+    "gap_ms_max": 66.78086001193151,
+    "stalls": 0,
+    "stall_s": 0,
+    "accept_rate": 0.6690647482014388,
+    "prefix_hit_tokens": 0.0
+   }
+  }
+ ],
+ "summary": {
+  "ctx": {
+   "decode_tps": {
+    "mean": 62.744500068203564,
+    "min": 60.900974385259055,
+    "max": 64.58802575114807
+   },
+   "decode_tps_no_stalls": {
+    "mean": 62.744500068203564,
+    "min": 60.900974385259055,
+    "max": 64.58802575114807
+   },
+   "ttft_s": {
+    "mean": 0.3192032505030511,
+    "min": 0.314917684008833,
+    "max": 0.32348881699726917
+   },
+   "gap_ms_p50": {
+    "mean": 56.8873787560733,
+    "min": 56.66135001229122,
+    "max": 57.113407499855384
+   },
+   "gap_ms_p95": {
+    "mean": 61.37421900348272,
+    "min": 61.004602001048625,
+    "max": 61.74383600591682
+   },
+   "gap_ms_max": {
+    "mean": 63.17946300259791,
+    "min": 62.435363011900336,
+    "max": 63.92356299329549
+   },
+   "accept_rate": {
+    "mean": 0.6453559537798668,
+    "min": 0.6131756756756757,
+    "max": 0.677536231884058
+   },
+   "prefix_hit_tokens": {
+    "mean": 0.0,
+    "min": 0.0,
+    "max": 0.0
+   },
+   "prompt_tokens": {
+    "mean": 264.5,
+    "min": 263,
+    "max": 266
+   },
+   "stalls_total": 0
+  },
+  "inf": {
+   "decode_tps": {
+    "mean": 64.6987743008809,
+    "min": 63.9955583604209,
+    "max": 65.40199024134088
+   },
+   "decode_tps_no_stalls": {
+    "mean": 64.6987743008809,
+    "min": 63.9955583604209,
+    "max": 65.40199024134088
+   },
+   "ttft_s": {
+    "mean": 1.17034298699582,
+    "min": 1.1395473979937378,
+    "max": 1.201138575997902
+   },
+   "gap_ms_p50": {
+    "mean": 57.30601651157485,
+    "min": 57.21054501191247,
+    "max": 57.401488011237234
+   },
+   "gap_ms_p95": {
+    "mean": 61.566579999634996,
+    "min": 61.185611004475504,
+    "max": 61.94754899479449
+   },
+   "gap_ms_max": {
+    "mean": 65.71360600355547,
+    "min": 64.64635199517943,
+    "max": 66.78086001193151
+   },
+   "accept_rate": {
+    "mean": 0.6819588446889546,
+    "min": 0.6690647482014388,
+    "max": 0.6948529411764706
+   },
+   "prefix_hit_tokens": {
+    "mean": 0.0,
+    "min": 0.0,
+    "max": 0.0
+   },
+   "prompt_tokens": {
+    "mean": 2312.5,
+    "min": 2310,
+    "max": 2315
+   },
+   "stalls_total": 0
+  }
+ }
+}

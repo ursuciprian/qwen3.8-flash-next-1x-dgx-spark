@@ -1,0 +1,16 @@
+k125p 2026-12-01: 16K cold prefill profile comparing 1x v2.4.0 baseline vs 1x v2.5.0 candidate (dgx-01, 4 chunks: 6048, 6048, 3024, 1264 tokens).
+
+Unprofiled 3-rep 16K cold TTFT (cold.py):
+- baseline v2.4.0: mean 7.28 s (min 7.24 s, 2251 tok/s, each [2256, 2234, 2262])
+- candidate v2.5.0: mean 6.66 s (min 6.59 s, 2461 tok/s, each [2431, 2465, 2487]) -> +9.3%
+
+Profiled 4-chunk GPU step span (k81an.txt):
+- baseline v2.4.0: 2495.0 + 2592.5 + 1461.5 + 767.8 = 7316.8 ms (446.6 us/tok)
+- candidate v2.5.0: 2247.0 + 2341.0 + 1325.6 + 741.8 = 6655.4 ms (406.2 us/tok) -> -661.4 ms
+
+Key kernel deltas in k81an.txt:
+- MTPPrefillBf16GemmKernel: 273.6 ms -> 17.8 ms (-255.8 ms)
+- HC up + gate_mean (fused _hc_up_gate_mean_prefill_kernel): 660.2 ms -> 354.3 ms (-305.9 ms)
+- _PackedCombineNorm (grid swapped to streams, tokens, 1): 577.1 ms -> 447.4 ms (-129.7 ms)
+- Eager hc_down BF16 weight dequantization (~42 ms) replaced by single-launch _dequant_mxfp8_kernel (20.1 ms)
+- Shared expert gate + sigmoid + mul fused into _fused_shared_expert_gate_mul_kernel
